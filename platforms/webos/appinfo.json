@@ -1,0 +1,17 @@
+{
+  "id": "com.ys.iptv.webos",
+  "version": "1.0.0",
+  "vendor": "YS IPTV",
+  "type": "web",
+  "main": "app/index.html",
+  "title": "YS IPTV",
+  "iconColor": "#0b0e14",
+  "uiRevision": 2,
+  "requiredPermissions": [
+    "INTERNET",
+    "MEDIA"
+  ],
+  "resolution": "1920x1080",
+  "supportTouchMode": "none",
+  "checkUpdateOnLaunch": true
+}

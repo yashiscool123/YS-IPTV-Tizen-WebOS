@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tizen web app manifest (Samsung Smart TV / Tizen 4.0+) -->
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://ys-iptv.com/tizen/YSIPTV"
+        version="1.0.0"
+        viewmodes="maximized">
+
+    <tizen:application id="YSIPTVweb.YSIPTV" package="YSIPTVweb" required_version="4.0"/>
+
+    <!-- Network access for IPTV portals -->
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <!-- Launch / bring-to-front support -->
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <!-- TV profile -->
+    <tizen:profile name="tv"/>
+
+    <content src="app/index.html"/>
+
+    <name>YS IPTV</name>
+    <tizen:application name="YS IPTV"/>
+    <icon src="app/icon.png"/>
+
+    <!-- Allow navigation to any host (portals can redirect) -->
+    <tizen:allow-navigation>*</tizen:allow-navigation>
+
+    <!-- Permissive CSP: portals may stream from any host -->
+    <tizen:content-security-policy>
+        default-src * 'unsafe-inline' 'unsafe-eval' blob: data:; connect-src *; media-src * blob: data:; img-src * data: blob:; style-src 'self' 'unsafe-inline';
+    </tizen:content-security-policy>
+
+    <tizen:feature name="http://tizen.org/feature/screen.size.normal"/>
+</widget>

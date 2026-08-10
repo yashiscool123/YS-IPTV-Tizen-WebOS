@@ -1,0 +1,7 @@
+{
+  "name": "YS IPTV (Tizen & webOS)",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "platforms": ["tizen", "webos"],
+  "note": "Web-app port of the Android YS IPTV app. Increment versionCode by 1 per release."
+}

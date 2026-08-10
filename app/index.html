@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>YS IPTV</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+    <!-- Top bar -->
+    <header id="topbar">
+        <div id="logo">YS IPTV <span id="ver"></span></div>
+        <div id="source-selector" class="focus-row">
+            <button id="btn-sources" class="focusable nav-btn">Sources</button>
+            <button id="btn-search" class="focusable nav-btn">Search</button>
+        </div>
+    </header>
+
+    <!-- Main three-column layout -->
+    <main id="main">
+        <!-- Left: groups / categories -->
+        <nav id="groups-panel">
+            <div id="groups-title">Groups</div>
+            <div id="groups-list"></div>
+        </nav>
+
+        <!-- Center: channel list -->
+        <section id="channels-panel">
+            <div id="channels-title">Channels</div>
+            <div id="channels-list"></div>
+        </section>
+
+        <!-- Right: player -->
+        <section id="player-panel">
+            <div id="player-wrap">
+                <video id="video" autoplay playsinline></video>
+                <div id="player-overlay">
+                    <div id="player-title"></div>
+                    <div id="player-state"></div>
+                </div>
+            </div>
+            <!-- EPG now/next strip -->
+            <div id="epg-strip">
+                <div id="epg-title">Program Guide</div>
+                <div id="epg-now"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: add / edit source -->
+    <div id="modal-backdrop" class="hidden">
+        <div id="modal">
+            <div id="modal-title">Add Source</div>
+            <div class="form-row">
+                <label>Name</label>
+                <input id="f-name" class="focusable" type="text" placeholder="My IPTV">
+            </div>
+            <div class="form-row">
+                <label>Type</label>
+                <select id="f-type" class="focusable">
+                    <option value="M3U">M3U URL</option>
+                    <option value="XTREAM">Xtream Codes</option>
+                    <option value="STALKER">Stalker Portal</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>URL</label>
+                <input id="f-url" class="focusable" type="text" placeholder="http://portal:8080 or http://portal/c/">
+            </div>
+            <div class="form-row" id="row-user">
+                <label>Username</label>
+                <input id="f-user" class="focusable" type="text" placeholder="username">
+            </div>
+            <div class="form-row" id="row-pass">
+                <label>Password</label>
+                <input id="f-pass" class="focusable" type="password" placeholder="password">
+            </div>
+            <div class="form-row" id="row-mac" class="hidden">
+                <label>MAC Address</label>
+                <input id="f-mac" class="focusable" type="text" placeholder="00:1A:79:00:11:22">
+            </div>
+            <div class="form-row" id="row-serial" class="hidden">
+                <label>Serial Number (optional)</label>
+                <input id="f-serial" class="focusable" type="text" placeholder="auto">
+            </div>
+            <div class="form-row" id="row-stb" class="hidden">
+                <label>STB Model</label>
+                <select id="f-stb" class="focusable">
+                    <option value="MAG270">MAG270</option>
+                    <option value="MAG250">MAG250</option>
+                    <option value="MAG254">MAG254</option>
+                    <option value="MAG322">MAG322</option>
+                    <option value="MAG420">MAG420</option>
+                    <option value="MAG520">MAG520</option>
+                    <option value="AuraHD">AuraHD</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-save-source" class="focusable primary">Save &amp; Activate</button>
+                <button id="btn-cancel-source" class="focusable">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden"></div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/remote.js"></script>
+<script src="js/m3u.js"></script>
+<script src="js/xtream.js"></script>
+<script src="js/stalker.js"></script>
+<script src="js/epg.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

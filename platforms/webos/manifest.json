@@ -1,0 +1,15 @@
+{
+  "id": "com.ys.iptv.webos",
+  "version": "1.0.0",
+  "appDescription": "YS IPTV Player for LG webOS Smart TVs - M3U, Xtream Codes & Stalker MAG portals",
+  "main": "app/index.html",
+  "iconColor": "#0b0e14",
+  "uiRevision": 2,
+  "requiredPermissions": [
+    "INTERNET",
+    "MEDIA"
+  ],
+  "permissions": [
+    "MEDIA_ILLEGAL_DOWNLOAD"
+  ]
+}
